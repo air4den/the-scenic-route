@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PostListing from '../../components/PostListing.astro';
+import { SITE_TITLE } from '../../consts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts, slugify } from '../../lib/posts';
+
+// One page per tag that a post uses. A tag page can start with a single post.
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	const byTag = new Map<string, CollectionEntry<'posts'>[]>();
+	for (const post of posts) {
+		for (const tag of post.data.tags) {
+			const taggedPosts = byTag.get(tag);
+			if (taggedPosts) {
+				taggedPosts.push(post);
+			} else {
+				byTag.set(tag, [post]);
+			}
+		}
+	}
+	return [...byTag].map(([tag, taggedPosts]) => ({
+		params: { tag: slugify(tag) },
+		props: { tag, posts: taggedPosts },
+	}));
+}
+
+interface Props {
+	tag: string;
+	posts: CollectionEntry<'posts'>[];
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={`${tag} · ${SITE_TITLE}`} description={`Posts tagged ${tag}.`}>
+	<PostListing heading={tag} posts={posts} showCount />
+</BaseLayout>

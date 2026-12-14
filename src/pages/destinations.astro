@@ -1,0 +1,61 @@
+---
+import SquareGrid from '../components/SquareGrid.astro';
+import { SITE_TITLE } from '../consts';
+import { sections } from '../data/destinations';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { slugify } from '../lib/posts';
+---
+
+<BaseLayout title={`Destinations · ${SITE_TITLE}`} description="Places I have written about.">
+	<div class="index-page">
+		<h1>Destinations</h1>
+		<nav class="jump" aria-label="Jump to a region">
+			{sections.map(({ region }) => <a class="action-link" href={`#${slugify(region)}`}>{region}</a>)}
+		</nav>
+		{
+			sections.map(({ region, places }) => (
+				<section id={slugify(region)}>
+					<h2>{region}</h2>
+					<SquareGrid items={places} />
+				</section>
+			))
+		}
+	</div>
+</BaseLayout>
+
+<style>
+	h1 {
+		margin-bottom: 1rem;
+		text-align: center;
+	}
+	.jump {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 1rem;
+		margin-top: 1.5rem;
+	}
+	.jump a {
+		font-size: 16px;
+		line-height: 1.65;
+		text-align: center;
+		box-shadow: 0 0 0 var(--deep-space-blue);
+	}
+	/* Hover: grows and slides out a solid navy offset */
+	.jump a:hover,
+	.jump a:focus-visible {
+		/* Less growth than Explore, so the widest button stays clear of its neighbour */
+		transform: scale(1.04);
+		box-shadow: 4px 4px 0 var(--deep-space-blue);
+	}
+	section {
+		padding-top: 56px;
+		/* Keeps a jumped-to heading clear of the sticky header */
+		scroll-margin-top: 40px;
+	}
+	h2 {
+		font-size: clamp(1.7rem, 4vw, 2.25rem);
+		text-transform: uppercase;
+		margin-bottom: 1.25rem;
+	}
+</style>

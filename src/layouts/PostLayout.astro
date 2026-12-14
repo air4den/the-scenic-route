@@ -1,0 +1,140 @@
+---
+import type { MarkdownHeading } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import { tagHref } from '../lib/posts';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+	post: CollectionEntry<'posts'>;
+	headings: MarkdownHeading[];
+}
+
+const { post, headings } = Astro.props;
+const { title, description, heroImage, pubDate, updatedDate, tags } = post.data;
+
+const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
+---
+
+<BaseLayout title={title} description={description} image={heroImage}>
+	<article class="post">
+		<header>
+			<h1>{title}</h1>
+			<p class="updated">Last updated: <FormattedDate date={updatedDate ?? pubDate} /></p>
+			{
+				tags.length > 0 && (
+					<ul class="tags">
+						{tags.map((tag) => (
+							<li>
+								<a href={tagHref(tag)}>{tag}</a>
+							</li>
+						))}
+					</ul>
+				)
+			}
+		</header>
+		{
+			contents.length > 0 && (
+				<aside>
+					<TableOfContents headings={contents} />
+				</aside>
+			)
+		}
+		<div class="prose">
+			<slot />
+		</div>
+	</article>
+</BaseLayout>
+
+<style>
+	/* One column on narrow screens: title, contents, then the text */
+	.post {
+		display: grid;
+		grid-template-columns: minmax(0, 620px);
+		justify-content: center;
+		align-content: start;
+		padding: 48px var(--gutter) 5rem;
+	}
+	@media (max-width: 700px) {
+		.post {
+			padding-top: 28px;
+		}
+	}
+	header {
+		margin-bottom: 2rem;
+	}
+	h1 {
+		margin: 0 0 1rem;
+		font-size: clamp(2.125rem, 4vw, 2.5rem);
+	}
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.25rem;
+		margin: 0.5rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.tags a,
+	.updated {
+		font-weight: 700;
+	}
+	.tags a {
+		font-size: 0.95rem;
+		text-decoration: underline;
+		text-decoration-color: var(--princeton-orange);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 5px;
+		text-transform: uppercase;
+		transition: text-decoration-thickness 100ms ease;
+	}
+	.tags a:hover,
+	.tags a:active {
+		text-decoration-thickness: 3px;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.tags a {
+			transition: none;
+		}
+	}
+	.updated {
+		margin: 0;
+		font-size: 1rem;
+	}
+	aside {
+		margin-bottom: 2rem;
+	}
+	/* Wide enough for the contents box to sit on the left and follow the reader */
+	@media (min-width: 960px) {
+		.post {
+			grid-template-columns: 200px minmax(0, 620px);
+			column-gap: 48px;
+		}
+		header,
+		.prose {
+			grid-column: 2;
+		}
+		aside {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+			margin: 0;
+		}
+		aside :global(nav) {
+			position: sticky;
+			top: 90px; /* clear of the sticky header */
+			max-height: calc(100vh - 110px);
+			overflow-y: auto;
+		}
+	}
+	/* Very wide: equal side columns keep the text in the middle of the page */
+	@media (min-width: 1200px) {
+		.post {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 620px) minmax(0, 1fr);
+		}
+		aside {
+			justify-self: end;
+			width: 220px;
+		}
+	}
+</style>

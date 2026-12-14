@@ -1,0 +1,12 @@
+---
+import PostListing from '../../components/PostListing.astro';
+import { SITE_TITLE } from '../../consts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<BaseLayout title={`All posts · ${SITE_TITLE}`} description="Every guide and story on the blog.">
+	<PostListing heading="My Posts" posts={posts} />
+</BaseLayout>

@@ -1,0 +1,42 @@
+---
+import type { ImageMetadata } from 'astro';
+import ImageCard from './ImageCard.astro';
+
+interface Props {
+	items: { name: string; href: string; image: ImageMetadata }[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="grid">
+	{
+		items.map(({ name, href, image }) => (
+			<ImageCard label={name} href={href} image={image} sizes="(max-width: 480px) 300px, 230px" />
+		))
+	}
+</div>
+
+<style>
+	.grid {
+		--image-card-ratio: 1;
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 20px;
+	}
+	@media (max-width: 900px) {
+		.grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 700px) {
+		.grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 480px) {
+		.grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

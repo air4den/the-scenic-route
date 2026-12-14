@@ -1,5 +1,7 @@
-// Place any global data in this file.
-// You can import this data from anywhere in your site by using the `import` keyword.
+export const SITE_TITLE = 'The Scenic Route';
+export const SITE_TAGLINE = 'Welcome to my adventures.';
+export const SITE_DESCRIPTION =
+	'Travel guides, hikes and photography from the places I love most.';
 
-export const SITE_TITLE = 'Astro Blog';
-export const SITE_DESCRIPTION = 'Welcome to my website!';
+export const INSTAGRAM_HANDLE = 'josh_forden';
+export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}/`;

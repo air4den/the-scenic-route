@@ -1,0 +1,39 @@
+---
+import destinationsPhoto from '../assets/home/categories/destinations.jpg';
+import hikingPhoto from '../assets/home/categories/hiking.jpg';
+import nationalParksPhoto from '../assets/home/categories/national-parks.jpg';
+import { tagHref } from '../lib/posts';
+import ImageCard from './ImageCard.astro';
+
+// To change a card's photo, replace its file in src/assets/home/categories/.
+const categories = [
+	{ label: 'Destinations', href: '/destinations/', image: destinationsPhoto },
+	{ label: 'Hiking', href: tagHref('Hiking'), image: hikingPhoto },
+	{ label: 'National Parks', href: '/national-parks/', image: nationalParksPhoto },
+];
+---
+
+<section class="categories container" aria-label="Browse by category">
+	{
+		categories.map((category) => (
+			<ImageCard {...category} sizes="(max-width: 700px) 100vw, 33vw" />
+		))
+	}
+</section>
+
+<style>
+	.categories {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 24px;
+		margin-top: 80px;
+		margin-bottom: 80px;
+	}
+	@media (max-width: 700px) {
+		.categories {
+			grid-template-columns: 1fr;
+			margin-top: 56px;
+			margin-bottom: 56px;
+		}
+	}
+</style>

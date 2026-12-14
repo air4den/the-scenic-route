@@ -1,59 +1,86 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { Image } from 'astro:assets';
+import HeroPhoto from '../assets/home/hero.jpg';
+import CategoryCards from '../components/CategoryCards.astro';
+import { SITE_DESCRIPTION, SITE_TAGLINE, SITE_TITLE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>
-					Edit this page in <code>src/pages/index.astro</code>
-				</li>
-				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
-				</li>
-				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
-				</li>
-				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
-				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<section class="hero">
+		<Image
+			src={HeroPhoto}
+			alt="Green mountain ridges under a clear sky"
+			widths={[800, 1600, 2400]}
+			sizes="100vw"
+			loading="eager"
+			fetchpriority="high"
+		/>
+		<div class="hero-text">
+			<h1>{SITE_TAGLINE}</h1>
+			<a class="action-link hero-button" href="/posts/">Explore</a>
+		</div>
+	</section>
+
+	<CategoryCards />
+</BaseLayout>
+
+<style>
+	/* Hero: a fixed wide ratio, so it never fills the screen and the crop never shifts. */
+	.hero {
+		position: relative;
+		aspect-ratio: var(--hero-ratio);
+		overflow: hidden;
+		background: var(--white-smoke);
+	}
+	/* Orange line along the bottom, drawn over the photo so its crop stays fixed */
+	.hero::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 3px;
+		background: var(--princeton-orange);
+	}
+	.hero img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.hero-text {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: clamp(0.75rem, 2.5vw, 2rem);
+		padding: 0 var(--gutter);
+		background: linear-gradient(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3));
+		color: var(--porcelain);
+		text-align: center;
+	}
+	/* The text is about 17em wide, so at 5vw it fits on one line on wider screens.
+	   Below about 510px the minimum size takes over and it wraps onto two lines. */
+	.hero h1 {
+		margin: 0;
+		text-transform: uppercase;
+		text-wrap: balance;
+		font-size: clamp(1.6rem, 5vw, 4.25rem);
+		letter-spacing: 0.04em;
+		/* Solid orange block offset behind and to the right */
+		text-shadow: 0.06em 0.06em 0 var(--princeton-orange);
+	}
+
+	.hero-button {
+		font-size: 20px; /* matches the navbar and card labels */
+		box-shadow: 0 0 0 var(--porcelain);
+	}
+	/* Hover: grows a little and slides out a solid white offset, like the hero text */
+	.hero-button:hover,
+	.hero-button:focus-visible {
+		transform: scale(1.07);
+		box-shadow: 4px 4px 0 var(--porcelain);
+	}
+</style>

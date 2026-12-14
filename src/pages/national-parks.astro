@@ -1,0 +1,19 @@
+---
+import SquareGrid from '../components/SquareGrid.astro';
+import { SITE_TITLE } from '../consts';
+import { parks } from '../data/national-parks';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={`National Parks · ${SITE_TITLE}`} description="National Park Sites I have visited.">
+	<section class="index-page">
+		<h1>National Parks</h1>
+		<SquareGrid items={parks} />
+	</section>
+</BaseLayout>
+
+<style>
+	h1 {
+		margin-bottom: 2rem;
+	}
+</style>

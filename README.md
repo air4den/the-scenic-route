@@ -1,63 +1,24 @@
-# Astro Starter Kit: Blog
+# The Scenic Route
+
+A personal travel blog built with Astro, Markdown, and MDX.
+
+## Local development
+
+Use Node.js 22.23.4 or later. Run these commands from the project root.
 
 ```sh
-npm create astro@latest -- --template blog
+npm ci
+npm run dev -- --background
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Manage the dev server with `npm run dev -- status`, `npm run dev -- logs`, and `npm run dev -- stop`.
 
-Features:
+Run `npm run build` to generate the static site in `dist/`. Run `npm run preview` to serve that build locally.
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+## Content
 
-## 🚀 Project Structure
+- Add Markdown or MDX posts to `src/content/posts/`. A post such as `mount-timpanogos.md` appears at `/mount-timpanogos/` and in the list at `/posts/`.
+- Set each post's title, description, publication date, and hero image in its frontmatter. Tags create listings at `/tag/<slug>/`.
+- Edit `src/data/destinations.ts` and `src/data/national-parks.ts` to curate the directory pages. The dev server also shows sample cards for layout previews.
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+The site started from Astro's blog template, which credits [Bear Blog](https://github.com/HermanMartinus/bearblog/).
