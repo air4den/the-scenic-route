@@ -6,6 +6,6 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://air4den.github.io/the-scenic-route',
+	site: 'https://thescenicroute.joshforden.com',
 	integrations: [mdx(), sitemap()],
 });
