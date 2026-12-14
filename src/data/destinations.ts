@@ -22,7 +22,7 @@ interface Place {
 
 // Link each destination to a post or tag page.
 const places: Place[] = [
-	{ name: 'Georgia', region: 'United States', image: hoochSunsetPhoto, href: tagHref('Arizona') },
+	{ name: 'Georgia', region: 'United States', image: hoochSunsetPhoto, href: tagHref('Georgia') },
 ];
 
 // A region only appears once it has at least one place.
