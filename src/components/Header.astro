@@ -175,13 +175,19 @@ const links = [
 	/* Mobile: a full-width panel of links */
 	@media (max-width: 900px) {
 		.bar {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 			height: 54px;
+		}
+		.logo {
+			grid-column: 2;
 		}
 		.logo img {
 			height: 40px;
 		}
 		.menu-toggle {
 			display: block;
+			justify-self: end;
 		}
 		nav {
 			display: none;
