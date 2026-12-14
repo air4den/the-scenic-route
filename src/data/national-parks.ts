@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
-import sedonaPhoto from '../assets/posts/best-hikes-in-sedona/hero.jpg';
-import devilsBridgePhoto from '../assets/posts/devils-bridge-trail/hero.jpg';
+import devilsBridgePhoto from '../assets/directories/devils-bridge.jpg';
+import sedonaPhoto from '../assets/directories/sedona.jpg';
 import timpanogosPhoto from '../assets/posts/mount-timpanogos/hero.jpg';
 
 interface Park {
