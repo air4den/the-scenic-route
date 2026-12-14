@@ -105,19 +105,26 @@ const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 	aside {
 		margin-bottom: 0.5rem;
 	}
+	.prose > :global(img:first-child) {
+		margin: 1rem auto;
+	}
 	/* Wide enough for the contents box to sit on the left and follow the reader */
 	@media (min-width: 960px) {
 		.post {
 			grid-template-columns: 200px minmax(0, 620px);
 			column-gap: 48px;
 		}
-		header,
+		header {
+			grid-area: 1 / 2;
+		}
 		.prose {
-			grid-column: 2;
+			grid-area: 2 / 2;
+		}
+		.prose > :global(img:first-child) {
+			margin-top: 0;
 		}
 		aside {
-			grid-column: 1;
-			grid-row: 1 / span 2;
+			grid-area: 2 / 1;
 			margin: 0;
 		}
 		aside :global(nav) {
