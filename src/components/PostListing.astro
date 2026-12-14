@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import PostCard from './PostCard.astro';
+import PostGrid from './PostGrid.astro';
 
 interface Props {
 	heading: string;
@@ -16,9 +16,7 @@ const { heading, posts, showCount = false } = Astro.props;
 		<h1>{heading}</h1>
 		{showCount && <p class="count">{posts.length} {posts.length === 1 ? 'post' : 'posts'}</p>}
 	</header>
-	<div class="grid">
-		{posts.map((post) => <PostCard post={post} />)}
-	</div>
+	<PostGrid posts={posts} />
 </section>
 
 <style>
@@ -42,21 +40,5 @@ const { heading, posts, showCount = false } = Astro.props;
 	.count {
 		font-size: 0.95rem;
 		font-weight: 700;
-	}
-	.grid {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 2.5rem 2rem;
-	}
-	@media (max-width: 960px) {
-		.grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 2rem 1.25rem;
-		}
-	}
-	@media (max-width: 480px) {
-		.grid {
-			grid-template-columns: minmax(0, 1fr);
-		}
 	}
 </style>

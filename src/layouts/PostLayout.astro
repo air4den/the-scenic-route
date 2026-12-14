@@ -21,7 +21,7 @@ const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 	<article class="post">
 		<header>
 			<h1>{title}</h1>
-			<p class="updated">Last updated: <FormattedDate date={updatedDate ?? pubDate} /></p>
+			<p class="updated">Last Update: <FormattedDate date={updatedDate ?? pubDate} /></p>
 			{
 				tags.length > 0 && (
 					<ul class="tags">

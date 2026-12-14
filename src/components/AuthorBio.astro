@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import bioPhoto from '../assets/home/josh-1.jpg';
+import { SITE_TITLE } from '../consts';
+---
+
+<section class="bio" aria-labelledby="bio-heading">
+	<div class="container bio-inner">
+		<Image
+			class="bio-photo"
+			src={bioPhoto}
+			alt="Josh Forden standing in a field with mountains behind him"
+			width={560}
+			widths={[280, 560, 840]}
+			sizes="(max-width: 320px) calc(100vw - 2.5rem), 280px"
+		/>
+		<div class="bio-copy">
+			<h2 id="bio-heading">Hi, I’m Josh.</h2>
+			<p>
+				The Scenic Route is a collection of my experiences while traveling and exploring new places and trails. I invest a lot of time researching for trips, so I started The Scenic Route as a living collection of my experiences. 
+			</p>
+			<p>
+				I've also spent years working on my craft as a photographer. The Scenic Route is where I share the photos that may not have made the cut for 	Instagram. 
+			</p>
+			<p>
+				I'm an experience-maxer and a side-quester. These are my guiding principles for travel: 
+			</p>
+			<ol>
+				<li>The best views are the ones you work the hardest for.</li>
+				<li>You can rest tomorrow.</li>
+				<li>Rest days are overrated.</li>
+				<li>Always take <em>the scenic route</em>.</li>
+			</ol>
+		</div>
+	</div>
+</section>
+
+<style>
+	.bio {
+		padding-block: 2.5rem;
+		background: var(--white-smoke);
+	}
+	.bio-inner {
+		display: grid;
+		justify-items: start;
+		align-items: center;
+		gap: 1.5rem;
+		max-width: calc(880px + 2 * var(--gutter));
+	}
+	.bio-photo {
+		width: 100%;
+		max-width: 280px;
+		aspect-ratio: 1;
+		object-fit: cover;
+	}
+	.bio-copy {
+		max-width: 55ch;
+	}
+	.bio-copy ol {
+		margin: 0;
+		padding-inline-start: 1.5em;
+	}
+	@media (width <= 700px) {
+		.bio-photo {
+			justify-self: center;
+		}
+	}
+	@media (width > 700px) {
+		.bio {
+			padding-block: 3.5rem;
+		}
+		.bio-inner {
+			grid-template-columns: 280px minmax(0, 1fr);
+			gap: clamp(2rem, 5vw, 4rem);
+		}
+	}
+</style>

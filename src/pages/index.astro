@@ -1,9 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import HeroPhoto from '../assets/home/hero.jpg';
+import AuthorBio from '../components/AuthorBio.astro';
 import CategoryCards from '../components/CategoryCards.astro';
+import PostGrid from '../components/PostGrid.astro';
 import { SITE_DESCRIPTION, SITE_TAGLINE, SITE_TITLE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPosts } from '../lib/posts';
+
+const recentPosts = (await getPosts()).slice(0, 3);
 ---
 
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
@@ -22,7 +27,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		</div>
 	</section>
 
+	<AuthorBio />
 	<CategoryCards />
+	{
+		recentPosts.length > 0 && (
+			<section class="recent-posts" aria-labelledby="recent-posts-heading">
+				<div class="container post-list">
+					<h2 id="recent-posts-heading">Recent Posts</h2>
+					<PostGrid posts={recentPosts} />
+				</div>
+			</section>
+		)
+	}
 </BaseLayout>
 
 <style>
@@ -82,5 +98,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 	.hero-button:focus-visible {
 		transform: scale(1.07);
 		box-shadow: 4px 4px 0 var(--porcelain);
+	}
+
+	.recent-posts {
+		padding-block: clamp(2.5rem, 5vw, 3.5rem);
+		background: var(--white-smoke);
+	}
+	.recent-posts h2 {
+		margin-bottom: 1.5rem;
 	}
 </style>
