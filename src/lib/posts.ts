@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 
 export async function getPosts() {
-	return (await getCollection('posts')).sort(
+	return (await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft)).sort(
 		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 	);
 }

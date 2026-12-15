@@ -6,15 +6,31 @@ interface Props {
 }
 
 const { headings } = Astro.props;
+const sections: { heading: MarkdownHeading; children: MarkdownHeading[] }[] = [];
+for (const heading of headings) {
+	const parent = sections.at(-1);
+	if (heading.depth === 3 && parent?.heading.depth === 2) {
+		parent.children.push(heading);
+	} else {
+		sections.push({ heading, children: [] });
+	}
+}
 ---
 
 <nav aria-labelledby="contents-title">
 	<p id="contents-title">Contents</p>
 	<ul>
 		{
-			headings.map((h) => (
-				<li class:list={{ sub: h.depth === 3 }}>
-					<a href={`#${h.slug}`}>{h.text}</a>
+			sections.map(({ heading, children }) => (
+				<li>
+					<a href={`#${heading.slug}`}>{heading.text}</a>
+					{children.length > 0 && (
+						<ul>
+							{children.map((child) => (
+								<li><a href={`#${child.slug}`}>{child.text}</a></li>
+							))}
+						</ul>
+					)}
 				</li>
 			))
 		}
@@ -42,10 +58,12 @@ const { headings } = Astro.props;
 	li + li {
 		margin-top: 0.5rem;
 	}
-	.sub {
+	li > ul {
+		margin-top: 0.5rem;
 		padding-left: 0.9rem;
 	}
 	a {
+		display: block;
 		text-decoration: none;
 	}
 	a:hover {

@@ -1,0 +1,246 @@
+<article-photo-viewer>
+	<div class="prose" data-photo-content>
+		<slot />
+	</div>
+	<dialog aria-label="Article photos">
+		<button type="button" class="close" aria-label="Close photo viewer" autofocus>×</button>
+		<button type="button" class="previous" aria-label="Previous photo"></button>
+		<img alt="" />
+		<button type="button" class="next" aria-label="Next photo"></button>
+		<p class="error" role="status" hidden>This image couldn’t be loaded.</p>
+		<p class="caption sr-only" aria-live="polite" aria-atomic="true"></p>
+	</dialog>
+</article-photo-viewer>
+
+<script>
+	class ArticlePhotoViewer extends HTMLElement {
+		connectedCallback() {
+			const dialog = this.querySelector('dialog')!;
+			const display = dialog.querySelector('img')!;
+			const close = dialog.querySelector<HTMLButtonElement>('.close')!;
+			const previous = dialog.querySelector<HTMLButtonElement>('.previous')!;
+			const next = dialog.querySelector<HTMLButtonElement>('.next')!;
+			const caption = dialog.querySelector('.caption')!;
+			const error = dialog.querySelector<HTMLElement>('.error')!;
+			const images = Array.from(this.querySelectorAll<HTMLImageElement>('[data-photo-content] img'));
+			if (images.length === 0) return;
+
+			let current = 0;
+			let requestedPhoto: HTMLImageElement | undefined;
+			let opener: HTMLButtonElement;
+			const show = (index: number) => {
+				current = (index + images.length) % images.length;
+				const photo = images[current];
+				const description = photo.closest('figure')?.querySelector('figcaption')?.textContent?.trim() || photo.alt;
+				caption.textContent = [`${current + 1} / ${images.length}`, description].filter(Boolean).join(' · ');
+				display.alt = photo.alt;
+				display.hidden = false;
+				error.hidden = true;
+				display.src = photo.currentSrc || photo.src;
+				requestedPhoto = undefined;
+				if (photo.dataset.photoSrc && photo.dataset.photoSrc !== display.src) {
+					const fullPhoto = new Image();
+					requestedPhoto = fullPhoto;
+					fullPhoto.src = photo.dataset.photoSrc;
+					void fullPhoto.decode().then(() => {
+						if (!dialog.open || requestedPhoto !== fullPhoto) return;
+						display.hidden = false;
+						error.hidden = true;
+						display.src = fullPhoto.src;
+					}).catch(() => {
+						// Keep the thumbnail when the larger image is unavailable.
+					});
+				}
+			};
+
+			images.forEach((photo, index) => {
+				const button = document.createElement('button');
+				button.type = 'button';
+				button.className = 'photo-trigger';
+				button.setAttribute('aria-haspopup', 'dialog');
+				button.setAttribute('aria-label', photo.alt ? `Enlarge photo: ${photo.alt}` : `Enlarge photo ${index + 1}`);
+				photo.before(button);
+				button.append(photo);
+				button.addEventListener('click', () => {
+					opener = button;
+					show(index);
+					dialog.showModal();
+				});
+			});
+
+			previous.hidden = next.hidden = images.length < 2;
+			previous.addEventListener('click', () => show(current - 1));
+			next.addEventListener('click', () => show(current + 1));
+			close.addEventListener('click', () => dialog.close());
+			dialog.addEventListener('click', (event) => {
+				if (event.target === dialog) {
+					dialog.close();
+					return;
+				}
+				if (event.target !== display || !display.naturalWidth) return;
+
+				// The image element fills the available space, including the empty
+				// bands that object-fit: contain leaves around the actual photo.
+				const box = display.getBoundingClientRect();
+				const scale = Math.min(box.width / display.naturalWidth, box.height / display.naturalHeight);
+				const insetX = (box.width - display.naturalWidth * scale) / 2;
+				const insetY = (box.height - display.naturalHeight * scale) / 2;
+				if (event.clientX < box.left + insetX || event.clientX > box.right - insetX ||
+					event.clientY < box.top + insetY || event.clientY > box.bottom - insetY) {
+					dialog.close();
+				}
+			});
+			dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+			display.addEventListener('error', () => {
+				display.hidden = true;
+				error.hidden = false;
+			});
+			dialog.addEventListener('keydown', (event) => {
+				if (images.length < 2 || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+				event.preventDefault();
+				show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+			});
+		}
+	}
+
+	customElements.define('article-photo-viewer', ArticlePhotoViewer);
+</script>
+
+<style>
+	article-photo-viewer {
+		display: block;
+		min-width: 0;
+	}
+	.prose :global(.photo-trigger) {
+		display: block;
+		max-width: 100%;
+		margin-inline: auto;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		cursor: zoom-in;
+	}
+	.prose :global(.photo-trigger:focus-visible) {
+		outline: 2px solid currentColor;
+		outline-offset: 3px;
+	}
+	.prose > :global(img:first-child),
+	.prose > :global(.photo-trigger:first-child img) {
+		margin: 1rem auto;
+	}
+	@media (min-width: 960px) {
+		.prose > :global(img:first-child),
+		.prose > :global(.photo-trigger:first-child img) {
+			margin-top: 0;
+		}
+	}
+	:global(html:has(article-photo-viewer dialog[open])) {
+		overflow: hidden;
+	}
+	dialog {
+		position: fixed;
+		inset: 0;
+		box-sizing: border-box;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		max-height: none;
+		margin: 0;
+		padding: 3.5rem 3.75rem;
+		border: 0;
+		background: rgb(18 16 14 / 96%);
+		color: white;
+		opacity: 0;
+		place-items: center;
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+		transition: opacity 180ms ease, display 180ms allow-discrete, overlay 180ms allow-discrete;
+	}
+	dialog[open] {
+		display: grid;
+		opacity: 1;
+	}
+	@starting-style {
+		dialog[open] {
+			opacity: 0;
+		}
+	}
+	dialog::backdrop {
+		background: transparent;
+	}
+	dialog img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+	dialog button {
+		position: absolute;
+		display: grid;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		padding: 0;
+		border: 0;
+		border-radius: 0.25rem;
+		background: rgb(255 255 255 / 9%);
+		color: inherit;
+		font: 2rem/1 Arial, sans-serif;
+		cursor: pointer;
+		transition: background-color 180ms ease;
+	}
+	dialog button:hover {
+		background: rgb(255 255 255 / 18%);
+	}
+	dialog button:focus-visible {
+		outline: 2px solid white;
+		outline-offset: 2px;
+	}
+	.close {
+		top: 0.5rem;
+		right: 0.5rem;
+	}
+	.previous,
+	.next {
+		top: 50%;
+		transform: translateY(-50%);
+	}
+	.previous {
+		left: 0.5rem;
+	}
+	.next {
+		right: 0.5rem;
+	}
+	.previous::before,
+	.next::before {
+		content: '';
+		width: 0.5625rem;
+		height: 1rem;
+		background: currentColor;
+		clip-path: polygon(0 0, 30% 0, 100% 50%, 30% 100%, 0 100%, 70% 50%);
+	}
+	.previous::before {
+		transform: scaleX(-1);
+	}
+	.error {
+		text-align: center;
+	}
+	dialog [hidden] {
+		display: none;
+	}
+	@media (max-width: 600px) {
+		dialog {
+			padding: 3.5rem 0.75rem 4.5rem;
+		}
+		.previous,
+		.next {
+			top: auto;
+			bottom: max(0.75rem, env(safe-area-inset-bottom));
+			transform: none;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		dialog,
+		dialog button {
+			transition: none;
+		}
+	}
+</style>

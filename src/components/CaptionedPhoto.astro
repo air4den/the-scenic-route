@@ -13,7 +13,7 @@ const { src, alt, caption, width = src.width } = Astro.props;
 ---
 
 <figure class="photo">
-	<Image src={src} alt={alt} width={width} />
+	<Image src={src} alt={alt} width={width} data-photo-src={src.src} />
 	<figcaption>{caption}</figcaption>
 </figure>
 

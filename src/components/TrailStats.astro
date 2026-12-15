@@ -1,0 +1,101 @@
+---
+type LinkedStat = string | { text: string; href: string };
+
+interface Props {
+	trailName?: LinkedStat;
+	location?: LinkedStat;
+	trailhead?: LinkedStat;
+	distance?: string;
+	elevationGain?: string;
+	summitElevation?: string;
+	difficulty?: string;
+	routeType?: string;
+}
+
+const { trailName, location, trailhead, distance, elevationGain, summitElevation, difficulty, routeType } = Astro.props;
+const trailTitle = typeof trailName === 'object' ? trailName.text : trailName;
+const heading = trailTitle ? `${trailTitle} Stats` : 'Trail Stats';
+const groups = [
+	{
+		className: 'measurements',
+		stats: [
+			{ label: 'Distance', value: distance },
+			{ label: 'Elevation Gain', value: elevationGain },
+			{ label: 'Summit Elevation', value: summitElevation },
+		].filter(({ value }) => value),
+	},
+	{
+		className: 'details',
+		stats: [
+			{ label: 'Location', value: location },
+			{ label: 'Trailhead', value: trailhead },
+			{ label: 'Difficulty', value: difficulty },
+			{ label: 'Route Type', value: routeType },
+		].filter(({ value }) => value),
+	},
+].filter(({ stats }) => stats.length > 0);
+---
+
+{(trailTitle || groups.length > 0) && (
+	<div class="trail-stats" role="group" aria-label={heading}>
+		<p class="heading">{typeof trailName === 'object' ? <a href={trailName.href}>{heading}</a> : heading}</p>
+		{groups.map(({ className, stats }) => (
+			<dl class={className}>
+				{stats.map(({ label, value }) => (
+					<div>
+						<dt>{label}</dt>
+						<dd>{typeof value === 'object' ? <a href={value.href}>{value.text}</a> : value}</dd>
+					</div>
+				))}
+			</dl>
+		))}
+	</div>
+)}
+
+<style>
+	.trail-stats {
+		background: var(--white-smoke);
+		padding: clamp(1rem, 4vw, 1.5rem);
+		margin-block: 1.5rem;
+	}
+	.heading {
+		margin: 0;
+		font-size: 1.375rem;
+		font-weight: 800;
+		line-height: 1.25;
+	}
+	.heading + dl {
+		margin-top: 0.75rem;
+	}
+	dl {
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+		gap: 0.75rem 1rem;
+	}
+	dd {
+		margin: 0;
+		font-weight: 700;
+	}
+	dd a {
+		color: inherit;
+	}
+	dt {
+		font-size: 0.875rem;
+	}
+	.measurements > div {
+		display: flex;
+		flex-direction: column-reverse;
+		justify-content: flex-end;
+	}
+	.measurements dd {
+		font-size: clamp(1.375rem, 4vw, 2rem);
+		line-height: 1.2;
+	}
+	.measurements + .details {
+		margin-top: 1rem;
+	}
+	.details {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+</style>

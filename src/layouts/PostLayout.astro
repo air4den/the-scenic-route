@@ -2,6 +2,7 @@
 import type { MarkdownHeading } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
+import PhotoViewer from '../components/PhotoViewer.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import { tagHref } from '../lib/posts';
 import BaseLayout from './BaseLayout.astro';
@@ -12,12 +13,12 @@ interface Props {
 }
 
 const { post, headings } = Astro.props;
-const { title, description, heroImage, pubDate, updatedDate, tags } = post.data;
+const { title, description, heroImage, heroAlt, pubDate, updatedDate, tags } = post.data;
 
 const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 ---
 
-<BaseLayout title={title} description={description} image={heroImage}>
+<BaseLayout title={title} description={description} image={heroImage} imageAlt={heroAlt} article={{ pubDate, updatedDate, tags }}>
 	<article class="post">
 		<header>
 			<h1>{title}</h1>
@@ -41,9 +42,9 @@ const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 				</aside>
 			)
 		}
-		<div class="prose">
+		<PhotoViewer>
 			<slot />
-		</div>
+		</PhotoViewer>
 	</article>
 </BaseLayout>
 
@@ -105,9 +106,6 @@ const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 	aside {
 		margin-bottom: 0.5rem;
 	}
-	.prose > :global(img:first-child) {
-		margin: 1rem auto;
-	}
 	/* Wide enough for the contents box to sit on the left and follow the reader */
 	@media (min-width: 960px) {
 		.post {
@@ -117,11 +115,8 @@ const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 		header {
 			grid-area: 1 / 2;
 		}
-		.prose {
+		.post > :global(article-photo-viewer) {
 			grid-area: 2 / 2;
-		}
-		.prose > :global(img:first-child) {
-			margin-top: 0;
 		}
 		aside {
 			grid-area: 2 / 1;

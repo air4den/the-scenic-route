@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thescenicroute.joshforden.com/sitemap-index.xml
