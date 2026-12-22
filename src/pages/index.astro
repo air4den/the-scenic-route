@@ -12,6 +12,7 @@ const recentPosts = (await getPosts()).slice(0, 3);
 ---
 
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<meta slot="head" name="impact-site-verification" value="251494b1-7ccb-46cc-824f-d1c691c72d04" />
 	<section class="hero">
 		<Image
 			src={HeroPhoto}

@@ -11,6 +11,7 @@ type Props = ComponentProps<typeof BaseHead>;
 <html lang="en">
 	<head>
 		<BaseHead {...Astro.props} />
+		<slot name="head" />
 	</head>
 	<body>
 		<Header />
