@@ -7,5 +7,8 @@ import { defineConfig } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://thescenicroute.joshforden.com',
+	redirects: {
+		'/arkaquah-trail': '/hiking-arkaquah-trail/',
+	},
 	integrations: [mdx(), sitemap()],
 });

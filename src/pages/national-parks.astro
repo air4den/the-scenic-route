@@ -8,9 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout title={`National Parks · ${SITE_TITLE}`} description="National Park Sites I have visited.">
 	<section class="index-page">
 		<h1>National Parks</h1>
-		<SquareGrid items={parks} />
-
-		<p>Nothing here yet, come back soon!</p>
+		{parks.length > 0 ? <SquareGrid items={parks} /> : <p>Nothing here yet, come back soon!</p>}
 	</section>
 </BaseLayout>
 

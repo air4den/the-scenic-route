@@ -135,6 +135,31 @@ img {
 .prose img {
 	margin: 2rem 0;
 }
+.prose > :is(img.photo-three-quarter, .photo-trigger:has(> img.photo-three-quarter)) {
+	width: 75%;
+	margin-inline: auto;
+}
+.photo-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.75rem;
+	margin: 1rem 0;
+}
+.photo-row img {
+	aspect-ratio: 3 / 4;
+	object-fit: cover;
+}
+.photo-half {
+	width: 50%;
+	margin: 1rem auto;
+}
+.prose :is(.photo-row, .photo-half) img {
+	margin: 0;
+}
+.photo-row + .photo-trigger img,
+.photo-row + img {
+	margin-top: 0;
+}
 .captioned-photo-pair {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);

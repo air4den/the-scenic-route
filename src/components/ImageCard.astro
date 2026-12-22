@@ -16,7 +16,7 @@ const { href, label, image, sizes } = Astro.props;
 
 <a class="card" href={href}>
 	<Image src={image} alt="" widths={[400, 800, 1200]} sizes={sizes} />
-	<span class="label">{label}</span>
+	<span class="label"><span class="label-text">{label}</span></span>
 </a>
 
 <style>
@@ -44,33 +44,35 @@ const { href, label, image, sizes } = Astro.props;
 		position: absolute;
 		left: 18px;
 		bottom: 18px;
+		max-width: calc(100% - 36px);
 		color: var(--porcelain);
 		font-size: 20px;
 		font-weight: 700;
 		letter-spacing: 0.02em;
 		line-height: 1.2;
 		text-transform: uppercase;
+		text-wrap: balance;
+	}
+	.label-text {
+		/* Draw the underline on each wrapped line, independently of the text shadow. */
+		padding-bottom: 4px;
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+		background: linear-gradient(var(--princeton-orange), var(--princeton-orange)) 0 calc(100% - 1px) / 100% 3px no-repeat;
 		/* Orange offset starts hidden directly behind the text */
 		text-shadow: 0 0 0 var(--princeton-orange);
-		transition: text-shadow 0.3s ease;
-	}
-	/* The underline is drawn separately so the text's offset never doubles it */
-	.label::after {
-		content: '';
-		position: absolute;
-		left: 0;
-		right: 0;
-		bottom: -3px;
-		height: 3px;
-		background: var(--princeton-orange);
+		transition: text-shadow 0.3s ease, background-position 100ms ease, background-size 100ms ease;
 	}
 	/* Hover: a tight orange offset slides out down and right, like the hero text */
-	.card:hover .label,
-	.card:focus-visible .label {
+	.card:hover .label-text,
+	.card:focus-visible .label-text {
+		/* Keep the top edge fixed as the underline grows down into the reserved pixel. */
+		background-position: 0 100%;
+		background-size: 100% 4px;
 		text-shadow: 1.5px 1.5px 0 var(--princeton-orange);
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.label,
+		.label-text,
 		.card img {
 			transition: none;
 		}

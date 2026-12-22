@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import zion from '../assets/posts/narrows-top-down/zion-2.jpg';
 
 interface Park {
 	name: string;
@@ -6,7 +7,9 @@ interface Park {
 	href: string;
 }
 
-// Link each park to a post or tag page when it has published coverage.
-const published: Park[] = [];
+// Choose each park tile's destination here.
+const published: Park[] = [
+	{ name: 'Zion National Park', image: zion, href: '/tag/zion-national-park/' },
+];
 
 export const parks = published.sort((a, b) => a.name.localeCompare(b.name));
